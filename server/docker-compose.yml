@@ -1,0 +1,28 @@
+services:
+  app:
+    build: .
+    # command: 'npm run start'
+    ports:
+      - '5001:5001'
+    volumes:
+      - './migrations:/service/migrations'
+      - './seeds:/service/seeds'
+      - './src:/service/src'
+      - './knexfile.ts:/service/knexfile.ts'
+      - './nodemon.json:/service/nodemon.json'
+      - './package-lock.json:/service/package-lock.json'
+      - './package.json:/service/package.json'
+      - './tsconfig.json:/service/tsconfig.json'
+    depends_on:
+      - postgres
+    environment:
+      - DATABASE_URL=postgres://postgres@postgres:5432/postgres
+
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_HOST_AUTH_METHOD: trust
+    expose:
+      - "5432"
+    ports:
+      - "7482:5432"

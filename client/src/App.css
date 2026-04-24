@@ -1,0 +1,38 @@
+.App-logo {
+  height: 4rem;
+  margin: 0 1rem;
+}
+
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.App-header {
+  position: relative;
+  flex-shrink: 0;
+  height: 7rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 0.1rem solid #eee;
+}
+
+.App-main {
+  flex: 1;
+  min-height: 0;
+}
+
+.App-section {
+  text-align: center;
+  font-size: 1.4rem;
+  margin: 4rem;
+}
+
+.App-code {
+  background-color: #ddd;
+  border-radius: 0.2rem;
+  padding: 0 0.3rem;
+  color: #8b0000;
+}
